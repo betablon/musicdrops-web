@@ -82,13 +82,19 @@ TEXTS = {
     "On this page": "Auf dieser Seite",
     "MusicDrops app icon": "MusicDrops-App-Icon",
     "MusicDrops app icon, small": "MusicDrops-App-Icon, klein",
-    "The Drops timeline on iPhone: Up next, a monthly recap card and this week’s releases":
-        "Die Drops-Timeline auf dem iPhone: Als Nächstes, eine Monatsrückblick-Karte und die Releases dieser Woche",
+    "The Drops timeline on iPhone: Up next, then the ticket sales starting in the next 7 days":
+        "Die Drops-Timeline auf dem iPhone: Als Nächstes, dann die Ticketverkäufe der nächsten 7 Tage",
     "The Drops timeline on iPhone": "Die Drops-Timeline auf dem iPhone",
     "Upcoming Drops on iPhone: announced records with how many days are left":
         "Kommende Drops auf dem iPhone: angekündigte Platten mit den Tagen bis zum Release",
     "A release page on iPhone with its rating, details and an Open in Apple Music button":
         "Eine Release-Seite auf dem iPhone mit Bewertung, Details und der Taste „In Apple Music öffnen“",
+    "An artist page on iPhone at On tour: a tour with its dates, venues and start times":
+        "Eine Künstlerseite auf dem iPhone bei „Auf Tour“: eine Tour mit Terminen, Spielorten und Uhrzeiten",
+    "Following on iPhone: artists on tour, with dates just announced and the shows coming up":
+        "„Gefolgt“ auf dem iPhone: Künstler auf Tour, mit neu angekündigten Terminen und den nächsten Konzerten",
+    "Ticket sales on iPhone: presales starting in the next few days, with their start times":
+        "Ticketverkäufe auf dem iPhone: Vorverkäufe der nächsten Tage, mit ihren Startzeiten",
     "A monthly recap on iPhone: 11 drops from 11 artists, with the month’s covers":
         "Ein Monatsrückblick auf dem iPhone: 11 Drops von 11 Künstlern, mit den Covern des Monats",
     "Sharing a recap on iPhone as a square image": "Einen Rückblick auf dem iPhone als quadratisches Bild teilen",
