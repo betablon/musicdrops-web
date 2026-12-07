@@ -7,9 +7,11 @@ the ratings into one average, and rewrites the block in index.html between
 aggregateRating of the page's structured data (<script id="app-ld">), which
 search engines only accept while the rating is also visible on the page.
 
-The line only appears once there are MIN_RATINGS ratings, and only names the
-count from SHOW_COUNT on, so an early handful of ratings never reads as thin.
-Below the minimum the block is emptied and the page shows nothing.
+The line only appears once there are MIN_RATINGS ratings; below that the block
+is emptied and the page shows nothing. When it shows, it always names the number
+of ratings and the period they cover (the app's release month to the month of
+the run), and says we don't check the ratings: German law asks for all three
+when a star average is advertised (BGH I ZR 143/23, § 5b Abs. 3 UWG).
 
 Standard library only. Exits 0 without touching anything when index.html has
 no markers, or when too many lookups fail to trust the total.
@@ -20,6 +22,7 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -39,7 +42,12 @@ STOREFRONTS = [
 PAUSE = 3.2  # seconds between lookups; Apple allows roughly 20 calls a minute
 
 MIN_RATINGS = 10
-SHOW_COUNT = 100
+RELEASED = (2026, 4)  # first App Store release, April 22, 2026: where the rating period starts
+
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July",
+             "August", "September", "October", "November", "December"]
+MONTHS_DE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli",
+             "August", "September", "Oktober", "November", "Dezember"]
 
 
 def log(msg):
@@ -62,18 +70,35 @@ def lookup(country):
     return None
 
 
-def render(average, count):
+def period(months, today):
+    """'April to December 2026', or 'April 2026 to March 2027' across a year."""
+    (y0, m0), (y1, m1) = RELEASED, (today.year, today.month)
+    first, last = months[m0 - 1], months[m1 - 1]
+    if (y0, m0) == (y1, m1):
+        return f"{last} {y1}"
+    if y0 == y1:
+        return f"{first} {{to}} {last} {y1}"
+    return f"{first} {y0} {{to}} {last} {y1}"
+
+
+def render(average, count, today=None):
     if count < MIN_RATINGS:
         return ""
+    today = today or datetime.now(timezone.utc)
     en, de = f"{average:.1f}", f"{average:.1f}".replace(".", ",")
-    count_en = count_de = ""
-    if count >= SHOW_COUNT:
-        count_en = f" &middot; {count:,} ratings"
-        count_de = f" &middot; {count:,} Bewertungen".replace(",", ".")
+    count_en = f"{count:,}"
+    count_de = count_en.replace(",", ".")
+    span_en = period(MONTHS_EN, today).replace("{to}", "to")
+    span_de = period(MONTHS_DE, today).replace("{to}", "bis").replace("ä", "&auml;")
+    countries = len(STOREFRONTS)
     return (
         '<p class="rating"><span class="rating__star" aria-hidden="true">&#9733;</span> '
-        f'<span lang="en"><b>{en}</b> out of 5 on the App Store{count_en}</span>'
-        f'<span lang="de"><b>{de}</b> von 5 im App Store{count_de}</span></p>'
+        f'<span lang="en"><b>{en}</b> out of 5 from {count_en} App Store ratings'
+        f'<span class="rating__fine">{countries} countries combined, {span_en}. '
+        "We don&rsquo;t check the ratings ourselves.</span></span>"
+        f'<span lang="de"><b>{de}</b> von 5 aus {count_de} App-Store-Bewertungen'
+        f'<span class="rating__fine">{countries} L&auml;nder zusammen, {span_de}. '
+        "Wir pr&uuml;fen die Bewertungen nicht selbst.</span></span></p>"
     )
 
 

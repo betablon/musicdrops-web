@@ -97,7 +97,7 @@ TEXTS = {
         "Ticketverkäufe auf dem iPhone: Vorverkäufe der nächsten Tage, mit ihren Startzeiten",
     "A monthly recap on iPhone: 8 drops from 7 artists, with the month’s covers":
         "Ein Monatsrückblick auf dem iPhone: 8 Drops von 7 Künstlern, mit den Covern des Monats",
-    "Sharing a recap on iPhone as a square image": "Einen Rückblick auf dem iPhone als quadratisches Bild teilen",
+    "Sharing a recap on iPhone as a square image": "Eine Zusammenfassung auf dem iPhone als quadratisches Bild teilen",
     "An artist page on iPad in landscape, with albums, EPs and singles side by side":
         "Eine Künstlerseite auf dem iPad im Querformat, mit Alben, EPs und Singles nebeneinander",
     "Following on iPhone: suggestions from your music library, then the artists you follow from A to Z":

@@ -331,6 +331,7 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
 .rating { margin-top: 22px; font-size: 14px; color: var(--ink-3); }
 .rating b { color: var(--ink); font-weight: 600; }
 .rating__star { color: var(--accent); margin-right: 2px; }
+.rating__fine { display: block; margin-top: 2px; font-size: 12px; }
 .hero__visual { position: relative; height: 640px; clip-path: inset(-100vmax -100vmax 0); } /* crop the phone's bottom only, so the glow can spill sideways */
 .hero__visual::before { /* the page's one soft wash */
   content: ""; position: absolute; left: 50%; top: 52%; width: 640px; height: 640px; transform: translate(-50%, -50%); border-radius: 50%;
