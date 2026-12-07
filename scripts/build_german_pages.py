@@ -95,8 +95,8 @@ TEXTS = {
         "„Gefolgt“ auf dem iPhone: Künstler auf Tour, mit neu angekündigten Terminen und den nächsten Konzerten",
     "Ticket sales on iPhone: presales starting in the next few days, with their start times":
         "Ticketverkäufe auf dem iPhone: Vorverkäufe der nächsten Tage, mit ihren Startzeiten",
-    "A monthly recap on iPhone: 11 drops from 11 artists, with the month’s covers":
-        "Ein Monatsrückblick auf dem iPhone: 11 Drops von 11 Künstlern, mit den Covern des Monats",
+    "A monthly recap on iPhone: 8 drops from 7 artists, with the month’s covers":
+        "Ein Monatsrückblick auf dem iPhone: 8 Drops von 7 Künstlern, mit den Covern des Monats",
     "Sharing a recap on iPhone as a square image": "Einen Rückblick auf dem iPhone als quadratisches Bild teilen",
     "An artist page on iPad in landscape, with albums, EPs and singles side by side":
         "Eine Künstlerseite auf dem iPad im Querformat, mit Alben, EPs und Singles nebeneinander",
@@ -219,7 +219,7 @@ def build(source, path, head):
     for prop in ("og:image:alt", "twitter:image:alt"):
         sub(rf'(<meta (?:property|name)="{prop}" content=")[^"]*', lambda m: m.group(1) + attr(head["image_alt"]),
             optional=prop == "twitter:image:alt")
-    sub(r"(/images/og-card-2-0(?:-[a-z]+)?)\.png", r"\1-de.png", count=0)
+    sub(r"(/images/og-card-\d+-\d+(?:-[a-z]+)?)\.png", r"\1-de.png", count=0)
 
     # Internal page links into /de/, but not the language switch or the press kit zip.
     def link(m):
