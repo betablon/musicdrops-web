@@ -100,12 +100,10 @@ TEXTS = {
     "Sharing a recap on iPhone as a square image": "Einen Rückblick auf dem iPhone als quadratisches Bild teilen",
     "An artist page on iPad in landscape, with albums, EPs and singles side by side":
         "Eine Künstlerseite auf dem iPad im Querformat, mit Alben, EPs und Singles nebeneinander",
-    "The same artist page on iPhone": "Dieselbe Künstlerseite auf dem iPhone",
-    "The Drops timeline on iPhone Duo’s outer display": "Die Drops-Timeline auf dem Außendisplay des iPhone Duo",
-    "An artist page on iPhone Duo folded like a book: the artist on one half, their records on the other":
-        "Eine Künstlerseite auf dem iPhone Duo, wie ein Buch gefaltet: der Künstler auf der einen Hälfte, seine Platten auf der anderen",
-    "A release page and its track list side by side on iPhone Duo’s inner display":
-        "Eine Release-Seite und ihre Titelliste nebeneinander auf dem Innendisplay des iPhone Duo",
+    "Following on iPhone: suggestions from your music library, then the artists you follow from A to Z":
+        "„Gefolgt“ auf dem iPhone: Vorschläge aus deiner Musikbibliothek, dann die Künstler, denen du folgst, von A bis Z",
+    "Search on the outer display of a closed iPhone Duo: trending artists and upcoming releases":
+        "Die Suche auf dem Außendisplay des zugeklappten iPhone Duo: angesagte Künstler und kommende Releases",
     "Search on iPhone with trending artists and upcoming releases":
         "Die Suche auf dem iPhone mit angesagten Künstlern und kommenden Releases",
     "Search on iPad in landscape": "Die Suche auf dem iPad im Querformat",

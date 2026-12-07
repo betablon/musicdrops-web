@@ -31,16 +31,12 @@
   --line: rgba(22, 19, 15, .09);
   --accent: #b45309;          /* text + links: the app's AccentColor, 4.5:1 */
   --glow: #ff9500;            /* decoration only */
-  --wash-a: #efe7c9;
-  --wash-b: #f7f2df;
+  --wash-a: #ecebe8;          /* the recap band: neutral, like the recap shot */
+  --wash-b: #f6f5f2;
   --bezel: #121212;
   --shot: #e4e1db;
   --shot-ink: #9a948a;
   --header: rgba(251, 250, 246, .78);
-  --stage: #16130f;
-  --stage-ink: #f3f0ea;
-  --stage-ink-2: #b5aea3;
-  --stage-accent: #ff9f0a;
   --shadow-device: 0 40px 70px -32px rgba(50, 30, 5, .42), 0 0 0 1px rgba(0, 0, 0, .06);
   --shadow-card: 0 0 0 1px rgba(0, 0, 0, .05), 0 22px 44px -28px rgba(40, 25, 5, .35);
 
@@ -64,13 +60,12 @@
     --ink-3: #8a8378;
     --line: rgba(255, 255, 255, .1);
     --accent: #ff9f0a;
-    --wash-a: #262214;
-    --wash-b: #15130e;
+    --wash-a: #222120;
+    --wash-b: #141312;
     --bezel: #000000;
     --shot: #2a2826;
     --shot-ink: #77716a;
     --header: rgba(15, 14, 13, .74);
-    --stage: #1d1b18;
     --shadow-device: 0 40px 70px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1);
     --shadow-card: 0 0 0 1px rgba(255, 255, 255, .08), 0 22px 44px -28px rgba(0, 0, 0, .7);
     --shot-dim: brightness(.8); /* the captures are light-mode; tone them down on a dark page */
@@ -85,13 +80,12 @@
   --ink-3: #8a8378;
   --line: rgba(255, 255, 255, .1);
   --accent: #ff9f0a;
-  --wash-a: #262214;
-  --wash-b: #15130e;
+  --wash-a: #222120;
+  --wash-b: #141312;
   --bezel: #000000;
   --shot: #2a2826;
   --shot-ink: #77716a;
   --header: rgba(15, 14, 13, .74);
-  --stage: #1d1b18;
   --shadow-device: 0 40px 70px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .1);
   --shadow-card: 0 0 0 1px rgba(255, 255, 255, .08), 0 22px 44px -28px rgba(0, 0, 0, .7);
   --shot-dim: brightness(.8); /* the captures are light-mode; tone them down on a dark page */
@@ -264,6 +258,8 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
 .device--pad .device__screen { aspect-ratio: 2752 / 2064; }
 .device--duo { --bw: 10px; --r: 5.7cqw; width: 460px; max-width: 100%; }  /* iPhone Duo inner display, landscape */
 .device--duo .device__screen { aspect-ratio: 951 / 669; }
+.device--duo-outer { --bw: 9px; --r-tl: 1.8cqw; --r-bl: 1.8cqw; --r-tr: 12.8cqw; --r-br: 12.8cqw; width: 260px; max-width: 100%; } /* iPhone Duo outer display, closed; hinge on the left */
+.device--duo-outer .device__screen { aspect-ratio: 466 / 678; }
 .shot {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -373,77 +369,15 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
 
 .center { text-align: center; padding-top: var(--gap-section); }
 .center > p { margin-left: auto; margin-right: auto; max-width: 560px; }
+/* iPad, iPhone and the closed iPhone Duo at about one height; the three shrink together */
 .shapes { display: flex; justify-content: center; align-items: flex-end; gap: 44px; margin-top: 64px; }
-.shapes figure { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.shapes figure { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
 .shapes figcaption { font-size: 14px; color: var(--ink-3); }
-.shapes .device--pad { width: 500px; }
-.shapes .device--phone { --bw: 7px; width: 170px; }
-.shapes .device--phone .shot { font-size: 11px; padding: 8px; }
-
-/* iPhone Duo: the one dark stage on the page */
-.duo-band {
-  --shot: #2a2825; --shot-ink: #918a80; --bezel: #33302c; --paper: #3a3733;
-  position: relative; overflow: hidden; overflow: clip; /* clip, not hidden: hidden would stop the Duo from pinning */
-  margin-top: var(--gap-section); padding: 104px 0 112px;
-  background: var(--stage); color: var(--stage-ink); text-align: center;
-  box-shadow: inset 0 1px rgba(255, 255, 255, .06), inset 0 -1px rgba(255, 255, 255, .06);
-}
-.duo-band::before { /* soft light from below the devices */
-  content: ""; position: absolute; left: 50%; bottom: -260px; width: 1100px; height: 560px; transform: translateX(-50%); border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 149, 0, .16), transparent); pointer-events: none;
-}
-.duo-band .wrap { position: relative; }
-.duo-band__tag { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: var(--stage-ink-2); background: rgba(255, 255, 255, .07); border-radius: 99px; padding: 6px 14px 6px 7px; }
-.duo-band__tag b { background: var(--stage-accent); color: #16130f; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border-radius: 99px; padding: 3px 9px; }
-.duo-band h2 { margin-top: 22px; font-size: clamp(42px, 6vw, 72px); line-height: 1; letter-spacing: -.045em; }
-.duo-band h2 em { color: var(--stage-accent); }
-.duo-band__lede { margin: 20px auto 0; max-width: 540px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.45; color: var(--stage-ink-2); }
-/* One iPhone Duo in 3D that unfolds as you scroll. Two halves turn about the hinge in
-   the middle; the outer display is the back of the left half, so closed, the left half
-   lies over the right and faces the viewer, hinge on the left. js/lang.js pins the device
-   (.duo-show--scroll) and sets the pose variables from the scroll position; without JS
-   the device stands folded like a book. Fully flat, one whole device takes over from the
-   two halves, so no line shows at the hinge. */
-.duo-show { --l: 28deg; --r: -28deg; --x: 0%; --z: 0px; --shade: 1; --flat: 0; }
-.duo-show--scroll { height: 260vh; }
-.duo-show--scroll .duo-show__pin { /* below the site header, heading and device together */
-  position: sticky; top: 64px; height: calc(100vh - 64px); height: calc(100svh - 64px);
-  display: flex; flex-direction: column; justify-content: center; align-items: center;
-}
-.duo-show--scroll .duo { width: min(560px, 100%, (100vh - 420px) * 1.36); width: min(560px, 100%, (100svh - 420px) * 1.36); } /* fits beside the heading on short screens */
-.duo-stage { display: flex; justify-content: center; width: 100%; margin-top: 56px; perspective: 1700px; }
-.duo { position: relative; display: flex; width: 560px; max-width: 100%; transform-style: preserve-3d; transform: translateX(var(--x)); }
-.duo__half { position: relative; flex: 1; min-width: 0; transform-style: preserve-3d; }
-/* translateZ lifts the closed half off the other, so they don't flicker */
-.duo__half--left { transform-origin: right center; transform: rotateY(var(--l)) translateZ(var(--z)); }
-.duo__half--right { transform-origin: left center; transform: rotateY(var(--r)); }
-.duo .device { --bw: 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.duo .device::before { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7); } /* no outline: it would draw a line at the hinge */
-/* inner display: two halves meeting at the hinge, no bezel between them */
-.duo__inner .device__screen { aspect-ratio: 475 / 669; }
-.duo__half--left .duo__inner { --r-tl: 11.3cqw; --r-bl: 11.3cqw; padding-right: 0; }
-.duo__half--right .duo__inner { --r-tr: 11.3cqw; --r-br: 11.3cqw; padding-left: 0; }
-.duo__shot { position: absolute; top: 0; left: 0; }
-.duo .duo__shot--flat { width: 200%; max-width: none; opacity: var(--flat); } /* the flat shot spans both halves */
-.duo__half--right .duo__shot--flat { left: auto; right: 0; }
-.duo__inner .device__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--shade); }
-.duo__half--left .duo__inner .device__screen::after { background: linear-gradient(90deg, transparent 60%, rgba(0, 0, 0, .28)); }
-.duo__half--right .duo__inner .device__screen::after { background: linear-gradient(270deg, transparent 60%, rgba(0, 0, 0, .18)); }
-/* outer display: the back of the left half, square-ish on the hinge side */
-.duo .duo__cover { position: absolute; inset: 0; transform: rotateY(180deg); --r-tl: 1.8cqw; --r-bl: 1.8cqw; --r-tr: 12.8cqw; --r-br: 12.8cqw; }
-.duo .duo__cover::before { box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
-.duo__cover .device__screen { height: 100%; aspect-ratio: 466 / 678; }
-/* fully flat: the whole inner display in one piece (5.65cqw is the halves' 11.3cqw, at twice the width) */
-.duo .duo__whole { position: absolute; inset: 0; display: none; --r: 5.65cqw; }
-.duo__whole .device__screen { height: 100%; }
-.duo-show.is-flat .duo__whole { display: block; }
-.duo-show.is-flat .duo__half { visibility: hidden; }
-.duo-show__caption { margin-top: 28px; font-size: 14px; color: var(--stage-ink-2); }
-.duo-show__caption > span { display: none; }
-.duo-show:not([data-pose]) .duo-show__caption > [data-pose="book"],
-.duo-show[data-pose="closed"] .duo-show__caption > [data-pose="closed"],
-.duo-show[data-pose="book"] .duo-show__caption > [data-pose="book"],
-.duo-show[data-pose="flat"] .duo-show__caption > [data-pose="flat"] { display: inline; }
+.shapes .device { width: 100%; }
+.shapes .device--phone { --bw: 7px; }
+.shapes__pad { flex: 0 1 500px; }
+.shapes__phone { flex: 0 1 183px; }
+.shapes__duo { flex: 0 1 267px; }
 
 .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; padding-top: var(--gap-section); }
 .details h2 { grid-column: 1 / -1; font-size: clamp(28px, 3vw, 34px); letter-spacing: -.03em; }
@@ -493,9 +427,6 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
   .pair .device { width: 240px; }
   .pair .device:last-child { left: 220px; }
   .shapes { gap: 28px; }
-  .shapes .device--pad { width: 400px; }
-  .shapes .device--phone { width: 140px; }
-  .duo-show:not(.duo-show--scroll) .duo { width: 480px; }
 }
 @media (max-width: 760px) {
   .hero__grid { grid-template-columns: 1fr; gap: 0; }
@@ -517,15 +448,9 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
   .wash__devices .device { --bw: 7px; width: min(46%, 190px); }
   .wash__devices .device + .device { margin-top: 40px; }
   .pill { border-radius: 18px; font-size: 13px; }
-  .shapes { flex-direction: column; align-items: center; gap: 36px; }
-  .shapes figure { width: 100%; }
-  .shapes .device--pad { width: 100%; max-width: 380px; }
-  .shapes .device--phone { width: 150px; }
-  .duo-band { padding: 80px 0 88px; }
-  .duo-stage { margin-top: 40px; }
-  .duo-show--scroll .duo { width: min(100%, (100vh - 470px) * 1.36); width: min(100%, (100svh - 470px) * 1.36); }
-  .duo .device { --bw: 7px; }
-  .duo-show__caption { margin-top: 22px; }
+  .shapes { display: grid; grid-template-columns: 69fr 100fr; gap: 36px 20px; align-items: end; max-width: 440px; margin-inline: auto; } /* iPad on top; iPhone and Duo below, one height */
+  .shapes__pad { grid-column: 1 / -1; }
+  .shapes .device--duo-outer { --bw: 7px; }
   .details { grid-template-columns: 1fr; gap: 24px; }
   .versus__points, .points { grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
   .tour__points { margin-top: 56px; }

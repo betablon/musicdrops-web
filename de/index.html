@@ -36,7 +36,7 @@
   <script>try{var t=localStorage.getItem("musicdrops-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;var l=localStorage.getItem("musicdrops-lang");if(!/^\/de\//.test(location.pathname)&&(l==="de"||(!l&&/^de\b/i.test(navigator.language||""))))location.replace("/de"+location.pathname+location.search+location.hash)}catch(e){}</script>
   <link rel="expect" href="#prefs" blocking="render">
   <script src="/js/lang-switch.js?v=2"></script>
-  <link rel="stylesheet" href="/css/style.css?v=46">
+  <link rel="stylesheet" href="/css/style.css?v=47">
   <script type="application/ld+json" id="app-ld">
 {
   "@context": "https://schema.org",
@@ -330,57 +330,20 @@
     <!-- ============ EVERY SCREEN ============ -->
     <section class="wrap center">
       <h2 lang="de">Eine App. <em>Jeder Bildschirm.</em></h2>
-      <p lang="de">Gemacht f&uuml;r iPhone und iPad, mit einem eigenen Layout f&uuml;r jedes.</p>
+      <p lang="de">Gemacht f&uuml;r iPhone, iPad und iPhone Duo, mit einem eigenen Layout f&uuml;r jedes.</p>
       <div class="shapes">
-        <figure>
+        <figure class="shapes__pad">
           <div class="device device--pad"><div class="device__screen"><img src="/images/screenshots/v2-1/ipad-artist.webp" alt="Eine Künstlerseite auf dem iPad im Querformat, mit Alben, EPs und Singles nebeneinander" width="1100" height="825" decoding="async" loading="lazy"></div></div>
           <figcaption>iPad</figcaption>
         </figure>
-        <figure>
-          <div class="device device--phone"><div class="device__screen"><img src="/images/screenshots/v2-1/iphone-artist.webp" alt="Dieselbe Künstlerseite auf dem iPhone" width="400" height="869" decoding="async" loading="lazy"></div></div>
+        <figure class="shapes__phone">
+          <div class="device device--phone"><div class="device__screen"><img src="/images/screenshots/v2-1/iphone-following.webp" alt="„Gefolgt“ auf dem iPhone: Vorschläge aus deiner Musikbibliothek, dann die Künstler, denen du folgst, von A bis Z" width="400" height="869" decoding="async" loading="lazy"></div></div>
           <figcaption>iPhone</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- ============ IPHONE DUO ============ -->
-    <section class="duo-band" id="iphone-duo">
-      <div class="wrap">
-        <!-- One device that unfolds as you scroll, pinned with its heading (js/lang.js). Without JS it stands folded like a book. -->
-        <div class="duo-show">
-          <div class="duo-show__pin">
-          <p class="duo-band__tag"><b lang="de">Neu</b><span>iPhone Duo</span></p>
-          <h2 lang="de">Gemacht f&uuml;r <em>iPhone Duo.</em></h2>
-          <p class="duo-band__lede" lang="de">Zugeklappt, wie ein Buch gefaltet oder ganz offen. MusicDrops passt sich jeder Haltung an und h&auml;lt den Falz frei.</p>
-          <div class="duo-stage">
-            <div class="duo">
-              <div class="duo__half duo__half--left">
-                <div class="device duo__inner"><div class="device__screen">
-                  <img class="duo__shot duo__shot--book" src="/images/screenshots/v2-1/duo-book-artist-left.webp" alt="Eine Künstlerseite auf dem iPhone Duo, wie ein Buch gefaltet: der Künstler auf der einen Hälfte, seine Platten auf der anderen" width="380" height="535" decoding="async" loading="lazy">
-                  <img class="duo__shot duo__shot--flat" src="/images/screenshots/v2-1/duo-flat-release.webp" alt="Eine Release-Seite und ihre Titelliste nebeneinander auf dem Innendisplay des iPhone Duo" width="780" height="549" decoding="async" loading="lazy">
-                </div></div>
-                <div class="device duo__cover"><div class="device__screen">
-                  <img src="/images/screenshots/v2-1/duo-outer-timeline.webp" alt="Die Drops-Timeline auf dem Außendisplay des iPhone Duo" width="400" height="582" decoding="async" loading="lazy">
-                </div></div>
-              </div>
-              <div class="duo__half duo__half--right">
-                <div class="device duo__inner"><div class="device__screen">
-                  <img class="duo__shot duo__shot--book" src="/images/screenshots/v2-1/duo-book-artist-right.webp" alt="" width="380" height="535" decoding="async" loading="lazy">
-                  <img class="duo__shot duo__shot--flat" src="/images/screenshots/v2-1/duo-flat-release.webp" alt="" width="780" height="549" decoding="async" loading="lazy">
-                </div></div>
-              </div>
-              <div class="device duo__whole" aria-hidden="true"><div class="device__screen">
-                <img src="/images/screenshots/v2-1/duo-flat-release.webp" alt="" width="780" height="549" decoding="async" loading="lazy">
-              </div></div>
-            </div>
-          </div>
-          <p class="duo-show__caption">
-            <span data-pose="closed"><span lang="de">Zugeklappt</span></span>
-            <span data-pose="book"><span lang="de">Wie ein Buch</span></span>
-            <span data-pose="flat"><span lang="de">Ganz offen</span></span>
-          </p>
-          </div>
-        </div>
+        <figure class="shapes__duo">
+          <div class="device device--duo-outer"><div class="device__screen"><img src="/images/screenshots/v2-1/duo-outer-search.webp" alt="Die Suche auf dem Außendisplay des zugeklappten iPhone Duo: angesagte Künstler und kommende Releases" width="520" height="757" decoding="async" loading="lazy"></div></div>
+          <figcaption><span lang="de">iPhone Duo, zugeklappt</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -494,6 +457,6 @@
     </div>
   </footer>
 
-  <script src="/js/lang.js?v=22"></script>
+  <script src="/js/lang.js?v=23"></script>
 </body>
 </html>
