@@ -325,6 +325,7 @@ html.lang-drop::view-transition { animation: lang-dim 900ms cubic-bezier(.4, 0, 
 .pill:hover { text-decoration: none; color: var(--ink); }
 .pill b { white-space: nowrap; background: var(--accent); color: var(--paper); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border-radius: 99px; padding: 3px 9px; }
 .hero h1 { margin-top: 26px; font-size: clamp(50px, 7.2vw, 88px); line-height: .98; letter-spacing: -.045em; }
+.hero__copy > h1:first-child { margin-top: 0; } /* no news pill above it (region news-pill, empty without a recent post) */
 .hero__sub { margin-top: 24px; max-width: 470px; font-size: clamp(18px, 1.9vw, 22px); line-height: 1.4; color: var(--ink-2); }
 .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 32px; }
 .hero__note { font-size: 14px; line-height: 1.45; color: var(--ink-3); }

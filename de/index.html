@@ -36,7 +36,7 @@
   <script>try{var t=localStorage.getItem("musicdrops-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;var l=localStorage.getItem("musicdrops-lang");if(!/^\/de\//.test(location.pathname)&&(l==="de"||(!l&&/^de\b/i.test(navigator.language||""))))location.replace("/de"+location.pathname+location.search+location.hash)}catch(e){}</script>
   <link rel="expect" href="#prefs" blocking="render">
   <script src="/js/lang-switch.js?v=2"></script>
-  <link rel="stylesheet" href="/css/style.css?v=48">
+  <link rel="stylesheet" href="/css/style.css?v=49">
   <script type="application/ld+json" id="app-ld">
 {
   "@context": "https://schema.org",
@@ -108,11 +108,9 @@
     <section class="hero">
       <div class="wrap hero__grid">
         <div class="hero__copy">
-          <!-- 2.1 pill, since its release: take it out a few weeks later. -->
-          <a class="pill" href="#on-tour">
-            <b lang="de">Neu in 2.1</b>
-            <span lang="de">Tourtermine und Ticketverk&auml;ufe &rarr;</span>
-          </a>
+          <!-- News pill: the newest MusicDrops post on eilandstudio.com, written by tools/sites.mjs sync in
+               eiland-studio-web; empty when there is none from the last 60 days. Don't edit between the markers. -->
+          <!--eiland:news-pill--><a class="pill" href="https://eilandstudio.com/de/news/musicdrops-2-1/" target="_blank" rel="noopener" lang="de"><b>Neu in 2.1</b><span>Tourtermine und Ticketverk&auml;ufe <span aria-hidden="true">&#x2197;</span></span></a><!--/eiland:news-pill-->
           <h1 lang="de">Verpasse keinen <em>Drop.</em></h1>
           <p class="hero__sub" lang="de">Folge den K&uuml;nstlern, die du liebst. MusicDrops sagt dir, wenn ihre neue Musik erscheint.</p>
           <div class="hero__cta">
