@@ -1,0 +1,7 @@
+# GitHub Pages runs Jekyll, which publishes everything in the repo unless it
+# is listed below. The scripts the workflows run, the artist list they read
+# and the README stay in the repo, off musicdrops.app.
+exclude:
+  - README.md
+  - data
+  - scripts
